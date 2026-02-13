@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Order Details - SweetMart{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 30px;">Order #{{ order.order_number }}</h2>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+    <div>
+        <div style="background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px;">
+            <h3 style="margin-bottom: 20px;">Order Items</h3>
+            {% for item in order.items %}
+            <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+                <div>
+                    <h4>{{ item.product_name }}</h4>
+                    <p style="color: #666;">₹{{ "%.2f"|format(item.unit_price) }} × {{ item.quantity }}</p>
+                </div>
+                <strong>₹{{ "%.2f"|format(item.subtotal) }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="background: white; padding: 30px; border-radius: 15px;">
+            <h3 style="margin-bottom: 20px;">Delivery Address</h3>
+            <p><strong>{{ order.delivery_name }}</strong></p>
+            <p>{{ order.delivery_phone }}</p>
+            <p style="margin-top: 10px;">{{ order.delivery_address }}</p>
+            <p>{{ order.delivery_city }} - {{ order.delivery_pincode }}</p>
+        </div>
+    </div>
+    
+    <div>
+        <div style="background: white; padding: 30px; border-radius: 15px;">
+            <h3 style="margin-bottom: 20px;">Order Summary</h3>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>Subtotal:</span>
+                <strong>₹{{ "%.2f"|format(order.subtotal) }}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>Tax:</span>
+                <strong>₹{{ "%.2f"|format(order.tax_amount) }}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>Delivery:</span>
+                <strong>₹{{ "%.2f"|format(order.delivery_charge) }}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; margin-top: 15px; padding-top: 15px; border-top: 2px solid #ff4d8d;">
+                <span>Total:</span>
+                <strong style="color: #ff4d8d;">₹{{ "%.2f"|format(order.total_amount) }}</strong>
+            </div>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                <p><strong>Status:</strong> <span style="color: #ff4d8d;">{{ order.status.upper() }}</span></p>
+                <p style="margin-top: 10px;"><strong>Payment:</strong> {{ order.payment_method.upper() }}</p>
+                <p style="margin-top: 10px;"><strong>Payment Status:</strong> {{ order.payment_status.upper() }}</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Ordered on {{ order.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin | Product Management</title>
+
+<style>
+body {
+    font-family: Segoe UI, sans-serif;
+    background: #f6f7fb;
+}
+
+.container {
+    width: 480px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin: 30px 0 15px;
+}
+
+/* FORM */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #ff4d8d;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* SUCCESS */
+.success-msg {
+    background: #e8f9f0;
+    color: #1e7f55;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* PRODUCT LIST */
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafa;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.item small {
+    color: #777;
+}
+
+.delete-btn {
+    background: #ff4d4d;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>➕ Add Product</h2>
+
+{% if products %}
+<div class="success-msg">
+    Total products: {{ products|length }}
+</div>
+{% endif %}
+
+<!-- ADD PRODUCT FORM -->
+<form method="POST" enctype="multipart/form-data">
+
+<input name="name" placeholder="Product name" required>
+
+<input name="price" type="number" step="0.01" placeholder="Base price" required>
+
+<select name="mode" required>
+    <option value="">Select selling mode</option>
+    <option value="RETAIL_ONLY">Retail Only</option>
+    <option value="BULK_ONLY">Bulk Only</option>
+    <option value="RETAIL_AND_BULK">Retail + Bulk</option>
+</select>
+
+<input name="bulk_min_qty" type="number"
+       placeholder="Bulk minimum quantity (optional)">
+
+<input name="bulk_discount_percent" type="number"
+       placeholder="Bulk discount % (optional)">
+
+<input name="image" type="file">
+
+<button type="submit">Add Product</button>
+
+</form>
+
+<!-- PRODUCT LIST -->
+<h3>📦 Existing Products</h3>
+
+{% for item in products %}
+<div class="item">
+    <div>
+        <strong>{{ item.name }}</strong><br>
+        ₹{{ item.retail_price }} |
+        {{ item.mode }}
+        {% if item.bulk_min_qty %}
+        <small>(Bulk ≥ {{ item.bulk_min_qty }})</small>
+        {% endif %}
+    </div>
+
+    <form action="/admin/delete-product/{{ item.id }}" method="POST"
+          onsubmit="return confirm('Delete this product?')">
+        <button class="delete-btn">Delete</button>
+    </form>
+</div>
+{% else %}
+<p>No products added yet.</p>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

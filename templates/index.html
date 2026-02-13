@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SweetMart | Retail & Bulk Sweets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= ROOT ================= */
+:root {
+    --pink: #ff4d8d;
+    --pink-light: #ff9fc9;
+    --purple: #6a2cff;
+    --purple-light: #9b6cff;
+    --glass: rgba(255,255,255,0.18);
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #ff9fc9, #ff4d8d 60%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 1000;
+}
+
+/* Hamburger icon */
+.hamburger {
+    width: 32px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    background: #fff;
+    margin: 6px 0;
+    border-radius: 2px;
+    transition: 0.3s ease;
+}
+
+/* Menu panel */
+.menu {
+    position: fixed;
+    top: 70px;
+    right: 25px;
+    width: 260px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    padding: 10px 0;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    display: none;
+}
+
+.menu a {
+    display: block;
+    padding: 14px 22px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: background 0.25s;
+}
+
+.menu a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Show menu */
+.menu.show {
+    display: block;
+}
+
+/* ================= HERO ================= */
+.hero {
+    text-align: center;
+    padding: 120px 20px 60px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.25);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 760px;
+    margin: auto;
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+/* ================= MODE SECTION ================= */
+.mode-section {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 60px 20px 80px;
+    flex-wrap: wrap;
+}
+
+/* ================= MODE CARD ================= */
+.mode-box {
+    position: relative;
+    width: 360px;
+    padding: 45px 35px;
+    border-radius: 28px;
+    cursor: pointer;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.mode-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.mode-box h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.mode-box p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+.mode-box ul {
+    margin-top: 18px;
+    padding-left: 20px;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.mode-box li {
+    margin-bottom: 6px;
+}
+
+.mode-box span {
+    display: inline-block;
+    margin-top: 28px;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* ================= HOVER ================= */
+.mode-box:hover {
+    transform: translateY(-14px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+/* ================= RETAIL ================= */
+.retail {
+    background: linear-gradient(135deg, var(--pink), var(--pink-light));
+}
+
+/* ================= BULK ================= */
+.bulk {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+}
+
+/* ================= INFO ================= */
+.info {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.info-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.info-card {
+    background: rgba(255,255,255,0.18);
+    padding: 22px 28px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    font-size: 0.95rem;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(0,0,0,0.2);
+    font-size: 0.9rem;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+    .mode-box {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="menu">
+    <a href="/cart">🛒 View Cart</a>
+    <a href="/history">📜 Order History</a>
+    <a href="/track-order">📦 Track Order</a>
+    <a href="/about">ℹ️ About Us</a>
+    <a href="/contact">📞 Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="badge">Retail + Bulk Sweet Commerce</div>
+    <h1>SweetMart 🍫</h1>
+    <p>
+        A modern online sweet & chocolate store.  
+        Buy for home, gifting, or place bulk orders at wholesale prices — fresh from your local sweet shop.
+    </p>
+</section>
+
+<!-- MODE SELECTION -->
+<section class="mode-section">
+
+    <div class="mode-box retail" onclick="goRetail()">
+        <h2>🏠 Retail Shopping</h2>
+        <p>Perfect for families, gifting, festivals, and celebrations.</p>
+        <ul>
+            <li>Small quantities</li>
+            <li>Gift packs & combos</li>
+            <li>Festival specials</li>
+            <li>Cash on Delivery</li>
+        </ul>
+        <span>Start Shopping →</span>
+    </div>
+
+    <div class="mode-box bulk" onclick="goBulk()">
+        <h2>📦 Bulk Orders</h2>
+        <p>Designed for businesses, events, and high-volume buyers.</p>
+        <ul>
+            <li>Wholesale pricing</li>
+            <li>Automatic bulk discounts</li>
+            <li>Large quantity support</li>
+            <li>Priority handling</li>
+        </ul>
+        <span>Order in Bulk →</span>
+    </div>
+
+</section>
+
+<!-- TRUST -->
+<section class="info">
+    <div class="info-grid">
+        <div class="info-card">✔ Freshly Prepared</div>
+        <div class="info-card">✔ Hygienic Packaging</div>
+        <div class="info-card">✔ Bulk Discounts</div>
+        <div class="info-card">✔ Local Delivery</div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    SweetMart © 2026 • Retail & Wholesale Sweet Commerce Platform
+</footer>
+
+<!-- JS -->
+<script>
+function goRetail() {
+    window.location.href = "/shop";
+}
+function goBulk() {
+    window.location.href = "/shop?mode=bulk";
+}
+
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("show");
+}
+
+// Close menu when clicking outside
+document.addEventListener("click", function (e) {
+    const menu = document.getElementById("menu");
+    const hamburger = document.querySelector(".hamburger");
+
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+        menu.classList.remove("show");
+    }
+});
+</script>
+
+</body>
+</html>

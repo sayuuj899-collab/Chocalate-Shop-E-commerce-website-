@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - SweetMart{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h2 style="margin-bottom: 30px;">{{ title }}</h2>
+    
+    <div style="background: white; padding: 40px; border-radius: 15px;">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.full_name.label }}
+                {{ form.full_name(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.phone.label }}
+                {{ form.phone(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.address_line1.label }}
+                {{ form.address_line1(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.address_line2.label }}
+                {{ form.address_line2(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                <div>
+                    {{ form.city.label }}
+                    {{ form.city(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                </div>
+                <div>
+                    {{ form.state.label }}
+                    {{ form.state(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.pincode.label }}
+                {{ form.pincode(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.is_default() }} {{ form.is_default.label }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Save Address</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

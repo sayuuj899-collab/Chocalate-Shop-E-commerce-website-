@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Register - SweetMart{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 30px; color: #ff4d8d;">Create Account</h2>
+    
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div style="margin-bottom: 20px;">
+            {{ form.username.label }}
+            {{ form.username(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            {% if form.username.errors %}
+                <span style="color: red; font-size: 0.9rem;">{{ form.username.errors[0] }}</span>
+            {% endif %}
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            {{ form.email.label }}
+            {{ form.email(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            {% if form.email.errors %}
+                <span style="color: red; font-size: 0.9rem;">{{ form.email.errors[0] }}</span>
+            {% endif %}
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            {{ form.full_name.label }}
+            {{ form.full_name(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            {{ form.phone.label }}
+            {{ form.phone(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            {{ form.password.label }}
+            {{ form.password(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            {{ form.confirm_password.label }}
+            {{ form.confirm_password(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">Register</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px;">
+        Already have an account? <a href="{{ url_for('login') }}" style="color: #ff4d8d;">Login here</a>
+    </p>
+</div>
+{% endblock %}

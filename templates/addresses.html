@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}My Addresses - SweetMart{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2>📍 My Addresses</h2>
+    <a href="{{ url_for('add_address') }}" class="btn btn-primary">+ Add New Address</a>
+</div>
+
+{% if addresses %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    {% for address in addresses %}
+    <div style="background: white; padding: 25px; border-radius: 15px; {% if address.is_default %}border: 2px solid #ff4d8d;{% endif %}">
+        {% if address.is_default %}
+        <span style="background: #ff4d8d; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem;">DEFAULT</span>
+        {% endif %}
+        <h4 style="margin: 15px 0 10px;">{{ address.full_name }}</h4>
+        <p style="color: #666; margin-bottom: 5px;">{{ address.phone }}</p>
+        <p style="margin: 10px 0;">{{ address.address_line1 }}</p>
+        {% if address.address_line2 %}
+        <p>{{ address.address_line2 }}</p>
+        {% endif %}
+        <p>{{ address.city }}, {{ address.state }}</p>
+        <p>{{ address.pincode }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div style="text-align: center; padding: 60px; background: white; border-radius: 15px;">
+    <h3>No addresses saved</h3>
+    <p style="margin: 20px 0;">Add an address for faster checkout!</p>
+    <a href="{{ url_for('add_address') }}" class="btn btn-primary">Add Address</a>
+</div>
+{% endif %}
+{% endblock %}

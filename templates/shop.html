@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SweetMart | Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, #ff4d8d, #ff80ab);
+    color: white;
+}
+
+header h3 {
+    font-size: 1.4rem;
+}
+
+header button {
+    background: white;
+    color: #ff4d8d;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    padding: 40px 30px;
+}
+
+/* ===== PRODUCT GRID ===== */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.box {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.25s ease;
+}
+
+.box:hover {
+    transform: translateY(-8px);
+}
+
+.box img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.box h4 {
+    margin: 12px 0 6px;
+    font-size: 1.1rem;
+}
+
+.price {
+    font-weight: bold;
+    color: #ff4d8d;
+    margin-bottom: 12px;
+}
+
+/* ===== BUTTONS ===== */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.actions button {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.cart-btn {
+    background: #ffe4ef;
+    color: #ff4d8d;
+}
+
+.buy-btn {
+    background: #ff4d8d;
+    color: white;
+}
+
+/* ===== BULK BADGE ===== */
+.bulk-badge {
+    display: inline-block;
+    background: #6a2cff;
+    color: white;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h3>🍫 SweetMart – Fresh Sweets & Chocolates</h3>
+    <div>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('cart') }}" style="color: white; text-decoration: none; margin-right: 15px;">🛒 Cart</a>
+        <button onclick="window.location.href='{{ url_for('logout') }}'">Logout</button>
+        {% else %}
+        <button onclick="window.location.href='{{ url_for('login') }}'">Login</button>
+        {% endif %}
+    </div>
+</header>
+
+<div class="container">
+    <div class="products">
+
+        {% for item in Items %}
+        <div class="box">
+
+            {% if mode == 'bulk' %}
+            <div class="bulk-badge">BULK AVAILABLE</div>
+            {% endif %}
+
+            {% if item.image_url %}
+            <img src="/{{ item.image_url }}" alt="{{ item.name }}">
+            {% else %}
+            <div style="width: 100%; height: 160px; background: #f0f0f0; border-radius: 15px; display: flex; align-items: center; justify-content: center;">No Image</div>
+            {% endif %}
+
+            <h4>{{ item.name }}</h4>
+
+            {% if mode == 'bulk' %}
+                <div class="price">
+                    ₹{{ item.retail_price }} / kg  
+                    <small>(Bulk discounts apply)</small>
+                </div>
+            {% else %}
+                <div class="price">
+                    ₹{{ item.retail_price }}
+                </div>
+            {% endif %}
+
+            <div class="actions">
+                {% if current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('add_to_cart', product_id=item.id) }}" style="flex: 1;">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="cart-btn" style="width: 100%;">
+                        Add to Cart
+                    </button>
+                </form>
+                <a href="{{ url_for('product_detail', product_id=item.id) }}" class="buy-btn" style="flex: 1; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                    View
+                </a>
+                {% else %}
+                <button class="cart-btn" onclick="window.location.href='{{ url_for('login') }}'">
+                    Login to Buy
+                </button>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+</body>
+</html>

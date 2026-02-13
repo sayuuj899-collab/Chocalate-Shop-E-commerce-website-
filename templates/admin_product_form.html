@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - SweetMart{% endblock %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <h2 style="margin-bottom: 30px;">{{ title }}</h2>
+    
+    <div style="background: white; padding: 40px; border-radius: 15px;">
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.name.label }}
+                {{ form.name(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.description.label }}
+                {{ form.description(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; resize: none;", rows=4) }}
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                <div>
+                    {{ form.sku.label }}
+                    {{ form.sku(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                </div>
+                <div>
+                    {{ form.retail_price.label }}
+                    {{ form.retail_price(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.mode.label }}
+                {{ form.mode(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                <div>
+                    {{ form.bulk_min_qty.label }}
+                    {{ form.bulk_min_qty(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                </div>
+                <div>
+                    {{ form.bulk_discount_percent.label }}
+                    {{ form.bulk_discount_percent(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                </div>
+                <div>
+                    {{ form.stock_quantity.label }}
+                    {{ form.stock_quantity(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.image.label }}
+                {{ form.image(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                {% if product and product.image_url %}
+                <img src="/{{ product.image_url }}" style="width: 100px; margin-top: 10px; border-radius: 8px;">
+                {% endif %}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.featured() }} {{ form.featured.label }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Save Product</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

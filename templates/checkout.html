@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - SweetMart{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom: 30px;">🧾 Checkout</h2>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+    <div style="background: white; padding: 30px; border-radius: 15px;">
+        <h3 style="margin-bottom: 20px;">Order Summary</h3>
+        {% for item in cart_items %}
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <strong>₹{{ "%.2f"|format(item.get_subtotal()) }}</strong>
+        </div>
+        {% endfor %}
+        
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #ff4d8d;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>Subtotal:</span>
+                <strong>₹{{ "%.2f"|format(subtotal) }}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>Tax (5%):</span>
+                <strong>₹{{ "%.2f"|format(subtotal * 0.05) }}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>Delivery:</span>
+                <strong>₹{{ "%.2f"|format(50 if subtotal < 500 else 0) }}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; margin-top: 15px;">
+                <span>Total:</span>
+                <strong style="color: #ff4d8d;">₹{{ "%.2f"|format(subtotal + (subtotal * 0.05) + (50 if subtotal < 500 else 0)) }}</strong>
+            </div>
+        </div>
+    </div>
+    
+    <div style="background: white; padding: 30px; border-radius: 15px;">
+        <h3 style="margin-bottom: 20px;">Delivery Details</h3>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.address_id.label }}
+                {{ form.address_id(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+                <a href="{{ url_for('add_address') }}" style="font-size: 0.9rem; color: #ff4d8d;">+ Add new address</a>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.payment_method.label }}
+                {{ form.payment_method(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;") }}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                {{ form.remarks.label }}
+                {{ form.remarks(class="form-control", style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; resize: none;", rows=3) }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;">Place Order</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

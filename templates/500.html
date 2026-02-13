@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - SweetMart{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 100px 20px;">
+    <h1 style="font-size: 6rem; color: #ff4d8d;">500</h1>
+    <h2 style="margin-bottom: 20px;">Internal Server Error</h2>
+    <p style="color: #666; margin-bottom: 30px;">Something went wrong on our end. Please try again later.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Go Home</a>
+</div>
+{% endblock %}

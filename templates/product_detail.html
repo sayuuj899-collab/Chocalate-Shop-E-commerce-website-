@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - SweetMart{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+    <div>
+        {% if product.image_url %}
+        <img src="/{{ product.image_url }}" style="width: 100%; border-radius: 15px;">
+        {% else %}
+        <div style="width: 100%; height: 400px; background: #f0f0f0; border-radius: 15px; display: flex; align-items: center; justify-content: center;">No Image</div>
+        {% endif %}
+    </div>
+    
+    <div style="background: white; padding: 40px; border-radius: 15px;">
+        <h2 style="margin-bottom: 20px;">{{ product.name }}</h2>
+        
+        {% if product.description %}
+        <p style="color: #666; margin-bottom: 20px; line-height: 1.6;">{{ product.description }}</p>
+        {% endif %}
+        
+        <div style="margin-bottom: 30px;">
+            <h3 style="color: #ff4d8d; font-size: 2rem;">₹{{ "%.2f"|format(product.retail_price) }}</h3>
+            {% if product.bulk_min_qty and product.bulk_discount_percent %}
+            <p style="color: #666; margin-top: 10px;">
+                Bulk discount: {{ product.bulk_discount_percent }}% off for orders ≥ {{ product.bulk_min_qty }} units
+            </p>
+            {% endif %}
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <p><strong>SKU:</strong> {{ product.sku or 'N/A' }}</p>
+            <p><strong>Stock:</strong> {{ product.stock_quantity }} units</p>
+            <p><strong>Mode:</strong> {{ product.mode }}</p>
+        </div>
+        
+        {% if current_user.is_authenticated %}
+        <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+            <div style="margin-bottom: 20px;">
+                <label>Quantity:</label>
+                <input type="number" name="quantity" value="1" min="1" max="{{ product.stock_quantity }}" style="width: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">Add to Cart</button>
+        </form>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem; text-align: center;">Login to Purchase</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
